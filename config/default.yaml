@@ -1,0 +1,54 @@
+# Remote Data Sync - Default Configuration
+#
+# This configuration file controls the behavior of the DVC remote data sync
+# workflow. Override these values via CLI flags or environment variables.
+
+# Remote storage settings
+remote:
+  # Name of the DVC remote to use (null = use default from .dvc/config)
+  name: null
+  # Number of parallel transfer jobs (null = auto-detect based on CPU count)
+  jobs: null
+
+# Transfer settings
+transfer:
+  # Operation type: push, pull, or fetch
+  operation: "pull"
+  # Include run cache in transfer
+  run_cache: false
+  # Specific targets to sync (empty = all tracked files)
+  targets: []
+
+# Scope settings - control which revisions to include
+scope:
+  # Include outputs from all branches
+  all_branches: false
+  # Include outputs from all tags
+  all_tags: false
+  # Include outputs from all commits
+  all_commits: false
+  # Include upstream dependencies
+  with_deps: false
+  # Recurse into subdirectories
+  recursive: false
+  # Use glob pattern matching for targets
+  glob: false
+
+# Pull-specific settings
+pull:
+  # Force overwrite of modified workspace files
+  force: false
+  # Allow missing cache entries without error
+  allow_missing: false
+
+# Fetch-specific settings
+fetch:
+  # Maximum file size in bytes to fetch (null = no limit)
+  max_size: null
+  # Filter by output type: null, "metrics", or "plots"
+  types: null
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"

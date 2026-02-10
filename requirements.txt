@@ -1,0 +1,5 @@
+dvc>=3.0,<4.0
+dvc-data>=3.0
+dvc-objects>=1.0
+fsspec>=2023.1.0
+PyYAML>=6.0
